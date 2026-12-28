@@ -1,6 +1,6 @@
 /* The home page. */
 #page-home { max-width: none; padding: 0 0 72px; overflow: hidden; }
-.home-opening, .home-setup, .home-found, .home-video { width: min(1080px, 100% - 48px); margin: 0 auto; }
+.home-opening, .home-setup, .home-found { width: min(1080px, 100% - 48px); margin: 0 auto; }
 .home-setup, .home-found, .home-decoy { margin-top: 130px; }
 .home-setup > h2, .home-found > h2, .home-closing h2 { font-size: clamp(40px, 5vw, 60px); text-align: center; }
 
@@ -13,13 +13,6 @@
 .home-action h2 { font-size: 40px; }
 .home-action p { margin: 6px 0 16px; }
 .home-second { display: block; width: fit-content; margin-top: 14px; text-underline-offset: 4px; }
-
-/* Video */
-.home-video { position: relative; padding-top: 74px; }
-.home-cast { position: absolute; top: 0; left: 7%; display: flex; gap: 14px; }
-.home-screen { position: relative; aspect-ratio: 16 / 9; background: var(--paper); border: 6px solid var(--ink); border-radius: var(--rough); overflow: hidden; }
-.home-screen svg, .home-screen video { display: block; width: 100%; height: 100%; }
-.home-screen > video { background: var(--bar); }
 
 /* Drawings */
 #page-home text { fill: var(--ink); }
@@ -73,15 +66,13 @@
 .home-closing p { margin: 0 auto; }
 
 @media (max-width: 900px) {
-  .home-opening, .home-setup, .home-decoy, .home-found, .home-video { width: calc(100% - 32px); }
+  .home-opening, .home-setup, .home-decoy, .home-found { width: calc(100% - 32px); }
   .home-setup, .home-found, .home-decoy { margin-top: 90px; }
   .home-live { width: calc(100% - 32px); margin-top: 90px; }
   .home-mode { grid-template-columns: 1fr; gap: 10px; }
   .home-badge { width: 110px; }
   .home-compare { grid-template-columns: 1fr; gap: 28px; }
   .home-opening { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .home-cast { gap: 0; }
-  .home-cast .peep { width: 17vw; max-width: 100px; }
   .home-steps li, .home-steps li:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
   .home-steps li:nth-child(even) .home-scene { order: 0; }
   .home-number { display: inline; font-size: 40px; margin-right: 12px; }

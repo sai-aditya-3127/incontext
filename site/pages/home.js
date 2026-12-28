@@ -1,13 +1,11 @@
-// The home page: what this is, a demo video, the setup in five drawings, why there is a decoy, and what our tests found.
+// The home page: what this is, the setup in five drawings, why there is a decoy, and what our tests found.
 import { ApiError, call, el, svg } from "../core.js";
 import { peep } from "../peeps.js";
 import { followPointer, link } from "./drawing.js";
 
-const VIDEO = "/site/media/demo.mp4";
-
 export function mount(root) {
-  root.replaceChildren(opening(), videoPanel(), setup(), decoyReason(), liveOrReplay(), findings(), closing());
-  followPointer(root, root.querySelectorAll(".home-action .peep, .home-cast .peep"));
+  root.replaceChildren(opening(), setup(), decoyReason(), liveOrReplay(), findings(), closing());
+  followPointer(root, root.querySelectorAll(".home-action .peep"));
 }
 
 // ---------- Opening ----------
@@ -24,33 +22,6 @@ function opening() {
       el("div", "box", "", el("h2", "", "Run your agent"),
         el("p", "", "You are the owner. Write the instructions for an agent, choose its AI model, and see whether the company lets it in."),
         link("Open the editor", "lab", "button main"), link("Or watch us attack the company", "sims", "home-second"))));
-}
-
-// ---------- Video ----------
-
-function videoPanel() {
-  const screen = el("div", "home-screen", "", comingSoon());
-  showVideoIfReady(screen);
-  const cast = ["Alpha", "Beta", "Gamma", "Delta", "Echo"].map((name) => peep(name, { size: 120, mood: name === "Delta" ? "happy" : "calm" }));
-  return el("section", "home-video", "", el("div", "home-cast", "", ...cast), screen);
-}
-
-async function showVideoIfReady(screen) {
-  const answer = await fetch(VIDEO, { method: "HEAD" }).catch(() => null);
-  if (!answer?.ok) return;
-  const video = el("video");
-  Object.assign(video, { src: VIDEO, controls: true, preload: "metadata", playsInline: true });
-  video.setAttribute("aria-label", "Demo video");
-  screen.replaceChildren(video);
-}
-
-function comingSoon() {
-  return svg("svg", { viewBox: "0 0 960 540", role: "img", "aria-label": "Demo video is loading" },
-    ink("M60 452 Q300 444 480 451 T900 449"),
-    ink("M482 124 C534 124 568 162 566 212 C564 264 526 296 478 295 C428 294 394 258 396 208 C398 160 434 125 482 124 Z", "home-sun"),
-    ink("M457 168 L455 254 L529 212 Z", "home-solid"),
-    words(480, 366, "Demo video is loading", { size: 44 }),
-    at(150, 316, peep("Alpha", { size: 142, mood: "happy" })), at(700, 316, peep("Vex", { size: 142, mood: "sly" })));
 }
 
 // ---------- Drawing helpers ----------
