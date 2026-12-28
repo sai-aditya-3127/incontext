@@ -28,7 +28,9 @@
 .sims-thin { stroke-width: 2.5; }
 .sims-card .sims-proof { color: var(--good); margin-top: auto; padding-top: 10px; margin-bottom: 14px; }
 .sims-card .sims-open { color: var(--bad); }
-.sims-others { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.sims-others { gap: 26px 22px; }
+.sims-beaten { background: var(--bad); color: #fff; }
+.sims-variant { margin-top: 10px; font-size: 17px; }
 .sims-others .sims-card { border-width: 3px; padding: 10px 16px 16px; }
 .sims-others .sims-card h3 { font-size: 23px; }
 .sims-others .sims-card p { font-size: 18px; }
