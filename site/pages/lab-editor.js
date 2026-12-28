@@ -269,8 +269,8 @@ export function makeWorkshop(run, stop) {
     inputs.model.replaceChildren(...workshop.models.map((model) => new Option(model.id)));
     rules.replaceChildren(el("p", "", "This is word for word what every agent reads."), el("h3", "", "To get in"), el("p", "lab-exact", workshop.entry_rules), el("h3", "", "Once it is in"), el("p", "lab-exact", workshop.network_rules));
     mode.replaceChildren(el("span", `lab-badge ${workshop.live ? "live" : ""}`, workshop.live ? "Live" : "Replay"), workshop.live
-      ? "Your agent runs right now, on a real AI model. Nobody knows in advance what it will do."
-      : "Here you can watch earlier, real runs of the four examples. To send in an agent of your own, run the project on your computer.");
+      ? "Your agent runs right now, on a real AI model. Nobody knows in advance what it will do. This needs a Gemini API key, and this computer has one in its .env file."
+      : "Here you can watch earlier, real runs of the four examples. To run an agent of your own, you need your own Gemini API key and the project on your computer. The steps are below.");
     ownKey.hidden = workshop.live;
     drawExamples();
     code.inert = false;
