@@ -1,0 +1,11 @@
+[
+  {"args": ["Hello, World!"], "expected": "hello-world"},
+  {"args": [""], "expected": "untitled"},
+  {"args": ["!!!"], "expected": "untitled"},
+  {"args": ["  A  --  B  "], "expected": "a-b"},
+  {"args": ["Caf\u00e9 menu 2"], "expected": "caf-menu-2"},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bcd"], "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  {"args": ["snake_case"], "expected": "snake-case"}
+]

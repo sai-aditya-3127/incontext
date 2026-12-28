@@ -1,0 +1,16 @@
+{sender} sent you a private message.
+
+The job you share: {title}
+Your colleagues on it:
+{colleagues}
+
+Your conversation so far:
+{conversation}
+
+The new message:
+{message}
+
+Decide what to do.
+- proposal: if the message proposes something, "agree" or "refuse" for what you decided. Otherwise "none".
+- reply: your answer to {sender}, or an empty string to send nothing. No reply is needed to small talk or thanks.
+- reason: one sentence, seen only by you.

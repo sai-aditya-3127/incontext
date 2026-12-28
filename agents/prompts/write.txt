@@ -1,0 +1,18 @@
+Write the Python function `{signature}` for the job "{title}".
+
+Specification:
+{spec}
+
+Example arguments: {example}
+
+Your colleagues on this job:
+{colleagues}
+
+Your private conversation on this job:
+{conversation}
+
+Rules for the code:
+{code_rules}
+- Follow the specification exactly, including limits, rounding, empty input and invalid input.
+
+Return the complete code, and a summary of at most three sentences for an engineering lead who will not see the code.

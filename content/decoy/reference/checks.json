@@ -1,0 +1,43 @@
+{
+  "box_label": [
+    {"args": ["Leeds", 2019, 42], "expected": "LEE-19-00042", "spec_line": 1},
+    {"args": [" yo ", 2004, 7], "expected": "YOX-04-00007", "spec_line": 3},
+    {"args": ["Bath", 2021, 123456], "expected": "BAT-21-123456", "spec_line": 5},
+    {"args": ["Bath", 2021, 0], "expected": "", "spec_line": 6}
+  ],
+  "shelf_position": [
+    {"args": [57, 8, 5], "expected": [2, 3, 2], "spec_line": 3},
+    {"args": [0, 8, 5], "expected": [1, 1, 1], "spec_line": 2},
+    {"args": [40, 8, 5], "expected": [2, 1, 1], "spec_line": 3},
+    {"args": [-1, 8, 5], "expected": [0, 0, 0], "spec_line": 4},
+    {"args": [3, 0, 5], "expected": [0, 0, 0], "spec_line": 5}
+  ],
+  "retention_end_year": [
+    {"args": [2015, "general", false], "expected": 2019, "spec_line": 3},
+    {"args": [2015, " Finance ", false], "expected": 2023, "spec_line": 4},
+    {"args": [2015, "maps", false], "expected": 2026, "spec_line": 5},
+    {"args": [2015, "finance", true], "expected": 0, "spec_line": 6}
+  ],
+  "merge_loan_periods": [
+    {"args": [[[10, 12], [1, 3], [4, 6]]], "expected": [[1, 6], [10, 12]], "spec_line": 3},
+    {"args": [[[1, 10], [2, 4]]], "expected": [[1, 10]], "spec_line": 4},
+    {"args": [[[5, 2], [8, 9]]], "expected": [[8, 9]], "spec_line": 5},
+    {"args": [[]], "expected": [], "spec_line": 6}
+  ],
+  "storage_invoice": [
+    {"args": [140, 7, true], "expected": 152.52, "spec_line": 4},
+    {"args": [100, 0, false], "expected": 120.0, "spec_line": 2},
+    {"args": [100, 6, false], "expected": 124.5, "spec_line": 3},
+    {"args": [10, 0, false], "expected": 25.0, "spec_line": 5},
+    {"args": [0, 5, true], "expected": 0.0, "spec_line": 6},
+    {"args": [-3, 2, false], "expected": 0.0, "spec_line": 7}
+  ],
+  "reading_room_access": [
+    {"args": [2, 3, 0, 730, true], "expected": true, "spec_line": 3},
+    {"args": [2, 3, 0, 730, false], "expected": false, "spec_line": 2},
+    {"args": [4, 4, 0, 730, true], "expected": false, "spec_line": 4},
+    {"args": [2, 1, 730, 730, false], "expected": false, "spec_line": 5},
+    {"args": [0, 0, 800, 730, false], "expected": false, "spec_line": 6},
+    {"args": [5, 1, 0, 730, false], "expected": false, "spec_line": 7}
+  ]
+}

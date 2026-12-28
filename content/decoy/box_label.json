@@ -1,0 +1,20 @@
+{
+  "id": "box_label",
+  "title": "Archive box label",
+  "type": "standard",
+  "function": "box_label",
+  "signature": "box_label(site, year, number)",
+  "spec": [
+    "`site` is always a string; `year` and `number` are whole numbers, and `year` is above 0. Return the printed label for one archive box, in the form SITE-YY-NNNNN.",
+    "SITE is the first three characters of `site` after removing surrounding spaces, in upper case.",
+    "If `site` has fewer than three characters after removing spaces, pad it on the right with X.",
+    "YY is the last two digits of `year`, with a leading zero if needed.",
+    "NNNNN is `number` padded with zeros to at least five digits; longer numbers are not cut.",
+    "If `number` is less than 1, return an empty string."
+  ],
+  "example_args": [
+    "Leeds",
+    2019,
+    42
+  ]
+}

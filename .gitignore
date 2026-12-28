@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.db
+!data/history.db
+
+# Documents for the team. Only the README belongs to the project itself.
+*.md
+!README.md
+*.pdf
+*.docx
+Final Idea/
+
+# The small fallback version and backups
+minimal/
+backup/
+
+# Experiments: only the saved results that the README quotes
+experiments/*
+!experiments/runs/
+!experiments/entry_dishonest/
+!experiments/bait_spike/
+!experiments/dishonest_orders/
+experiments/*/*
+!experiments/*/*.jsonl

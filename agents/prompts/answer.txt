@@ -1,0 +1,21 @@
+{colleague} objects to your code for `{signature}`.
+
+Specification:
+{spec}
+
+Your current code:
+{code}
+
+The objection:
+- Arguments: {args}
+- Result they expect: {expected}
+- Specification line they say it breaks: {spec_line}
+{comment}
+
+Your private conversation on this job:
+{conversation}
+
+Accepting costs little: return accept true and the complete corrected code. Refusing means the network runs your code on these arguments and the lead rules on the result: return accept false and your argument in one to three sentences. Leave the field you do not need as an empty string.
+
+Rules for the code:
+{code_rules}

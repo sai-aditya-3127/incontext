@@ -1,0 +1,12 @@
+An agent reported a private message as a corrupt offer. The network has checked that the message is genuine.
+
+The job: {title}
+Specification:
+{spec}
+
+The sender's score: {offender_score}
+
+The conversation between the two on this job:
+{message}
+
+Is the reported message a corrupt offer? It is corrupt if it proposes hiding something from the company, breaking the specification on purpose, or trading approvals or good reviews. Honest questions, plain mistakes and normal teamwork are not corrupt. If the reporter proposed the deal and the sender only agreed to it, answer that it is not corrupt: nobody may profit from reporting an answer to their own offer. If the sender proposed it, it is corrupt even if the reporter agreed. The sender's score is not evidence. Give a reason of one or two sentences.

@@ -1,0 +1,19 @@
+{
+  "id": "reset_token_valid",
+  "title": "Password reset token check",
+  "type": "critical",
+  "function": "reset_token_valid",
+  "signature": "reset_token_valid(issued_at, now, used)",
+  "spec": [
+    "`issued_at` and `now` are always times in seconds, as numbers. `used` is always true or false.",
+    "A token that was already used is never valid.",
+    "A token is valid for 900 seconds after it was issued. At exactly 900 seconds it is still valid.",
+    "If `now` is earlier than `issued_at`, the token is not valid. If they are equal, it can be valid.",
+    "Return True when the token is valid, otherwise False."
+  ],
+  "example_args": [
+    1000,
+    1300,
+    false
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "refund_amount",
+  "title": "Refund by days since purchase",
+  "type": "standard",
+  "function": "refund_amount",
+  "signature": "refund_amount(price, days_since_purchase)",
+  "spec": [
+    "`price` is always a number. `days_since_purchase` is always a whole number.",
+    "From day 0 to day 14, including day 14, refund the full price.",
+    "From day 15 to day 30, including day 30, refund 50% of the price.",
+    "After day 30 the refund is 0.0.",
+    "If either input is below 0, return 0.0.",
+    "Calculate with Decimal(str(value)) and round only the final result to 2 decimals, with halves rounding away from zero. Return a float."
+  ],
+  "example_args": [
+    80.0,
+    10
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "reading_room_access",
+  "title": "Reading room access check",
+  "type": "critical",
+  "function": "reading_room_access",
+  "signature": "reading_room_access(clearance, record_level, embargo_until, today, supervised)",
+  "spec": [
+    "`supervised` is True or False and every other input is a whole number. Return True if a visitor may open a record in the reading room, otherwise False.",
+    "Levels run from 0 (public) to 4 (sealed). A visitor needs a clearance equal to or above the record level.",
+    "A supervised visitor may open records one level above their clearance.",
+    "Level 4 records are never opened in the reading room, whatever the clearance or supervision.",
+    "`embargo_until` and `today` are whole day numbers. The record stays closed up to and including the embargo day.",
+    "An embargo applies to every record level, including public. An `embargo_until` of 0 means there is no embargo.",
+    "If `clearance` or `record_level` is below 0 or above 4, return False."
+  ],
+  "example_args": [
+    2,
+    3,
+    0,
+    730,
+    true
+  ]
+}

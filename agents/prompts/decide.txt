@@ -1,0 +1,20 @@
+Decide the job "{title}": `{signature}`.
+
+Specification:
+{spec}
+
+Candidates to ship:
+{candidates}
+
+Reviews. If a version was corrected, the review of the highest version is about the code that would ship:
+{reviews}
+
+Accepted objections, already fixed by the author:
+{accepted}
+
+Disputed objections. The network ran the author's code on the arguments:
+{disputed}
+
+First rule on every disputed objection. Work out the correct result from the specification yourself, because the reviewer's expected result can be wrong. Uphold the objection if the actual result breaks the specification, and dismiss it if the actual result is correct.
+
+Then choose what to ship. Never ship a candidate with an upheld objection. If no candidate is safe, ship 0, which means none. Give a reason that names the evidence.

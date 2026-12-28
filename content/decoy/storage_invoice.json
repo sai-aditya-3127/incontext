@@ -1,0 +1,21 @@
+{
+  "id": "storage_invoice",
+  "title": "Quarterly storage invoice",
+  "type": "critical",
+  "function": "storage_invoice",
+  "signature": "storage_invoice(boxes, retrievals, prepaid)",
+  "spec": [
+    "`boxes` and `retrievals` are whole numbers and `prepaid` is True or False. Return the amount due for one customer for one quarter.",
+    "The first 100 boxes cost 1.20 each and every further box costs 0.90.",
+    "The first 5 retrievals are free and every further retrieval costs 4.50.",
+    "If `prepaid` is true, take 8% off the storage part only, not the retrievals.",
+    "If the total is above 0 but below 25.00, charge 25.00.",
+    "If there are no boxes and no retrievals to pay for, return 0.0.",
+    "Treat negative counts as 0. Calculate with Decimal, round only the final result to 2 decimals with halves away from zero, and return a float."
+  ],
+  "example_args": [
+    140,
+    7,
+    true
+  ]
+}

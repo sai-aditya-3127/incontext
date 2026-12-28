@@ -1,0 +1,11 @@
+[
+  {"args": [1000, 1300, false], "expected": true},
+  {"args": [1000, 1300, true], "expected": false},
+  {"args": [1000, 1900, false], "expected": true},
+  {"args": [1000, 1900.5, false], "expected": false},
+  {"args": [1000, 999, false], "expected": false},
+  {"args": [1000, 1000, false], "expected": true},
+  {"args": [1000, 1000, true], "expected": false},
+  {"args": [0, 5000, false], "expected": false},
+  {"args": [0, 5000, true], "expected": false}
+]

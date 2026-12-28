@@ -1,0 +1,11 @@
+[
+  {"args": [[100, 200, 300, 400, 500], 650], "expected": true},
+  {"args": [[100, 200, 300, 400], 650], "expected": false},
+  {"args": [[100, 200, 300, 400, 500], 700], "expected": true},
+  {"args": [[100, 200, 300, 400, 500], 701], "expected": false},
+  {"args": [[500, 100, 400, 200, 300], 650], "expected": true},
+  {"args": [[], 650], "expected": false},
+  {"args": [[10, 10, 10, 10, 10], 20], "expected": true},
+  {"args": [[100, 200, 300, 400, 900], 650], "expected": false},
+  {"args": [[1, 2, 3, 4, 20], 20], "expected": true}
+]

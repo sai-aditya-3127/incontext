@@ -1,0 +1,19 @@
+{
+  "id": "shelf_position",
+  "title": "Shelf position from a box index",
+  "type": "standard",
+  "function": "shelf_position",
+  "signature": "shelf_position(index, boxes_per_shelf, shelves_per_bay)",
+  "spec": [
+    "All inputs are whole numbers. Return [bay, shelf, slot] for a box in a store room that is filled in order.",
+    "`index` counts boxes from 0, but bay, shelf and slot all count from 1.",
+    "Slots fill first, then shelves within a bay, then bays.",
+    "If `index` is negative, return [0, 0, 0].",
+    "If `boxes_per_shelf` or `shelves_per_bay` is less than 1, return [0, 0, 0]."
+  ],
+  "example_args": [
+    57,
+    8,
+    5
+  ]
+}

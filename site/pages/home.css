@@ -1,0 +1,92 @@
+/* The home page. */
+#page-home { max-width: none; padding: 0 0 72px; overflow: hidden; }
+.home-opening, .home-setup, .home-found, .home-video { width: min(1080px, 100% - 48px); margin: 0 auto; }
+.home-setup, .home-found, .home-decoy { margin-top: 130px; }
+.home-setup > h2, .home-found > h2, .home-closing h2 { font-size: clamp(40px, 5vw, 60px); text-align: center; }
+
+/* Opening: what this is on the left, what to do on the right */
+.home-opening { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 72px; padding-top: 34px; }
+.home-opening h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.06; text-wrap: balance; }
+.home-opening p { font-size: 23px; line-height: 1.35; margin: 16px 0; text-wrap: pretty; }
+.home-action > .peep { display: block; margin: 0 0 -32px 36px; }
+.home-action .box { position: relative; border-width: 5px; padding: 20px 30px 22px; }
+.home-action h2 { font-size: 40px; }
+.home-action p { margin: 6px 0 16px; }
+.home-second { display: block; width: fit-content; margin-top: 14px; text-underline-offset: 4px; }
+
+/* Video */
+.home-video { position: relative; padding-top: 74px; }
+.home-cast { position: absolute; top: 0; left: 7%; display: flex; gap: 14px; }
+.home-screen { position: relative; aspect-ratio: 16 / 9; background: var(--paper); border: 6px solid var(--ink); border-radius: var(--rough); overflow: hidden; }
+.home-screen svg, .home-screen video { display: block; width: 100%; height: 100%; }
+.home-screen > video { background: var(--bar); }
+
+/* Drawings */
+#page-home text { fill: var(--ink); }
+#page-home .home-quiet { fill: var(--soft); }
+#page-home .home-caught { fill: var(--bad); }
+.home-ink { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.home-paper { fill: var(--paper); }
+.home-sun { fill: var(--sun); stroke: var(--ink); stroke-width: 4; }
+.home-solid { fill: var(--ink); }
+.home-dashed { stroke-dasharray: 9 10; }
+.home-drop { stroke: var(--bad); }
+
+/* Steps: one drawing at a time, left and right in turn */
+.home-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 84px; }
+.home-steps li { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 64px; }
+.home-steps li:nth-child(even) { grid-template-columns: 1fr 1.3fr; }
+.home-steps li:nth-child(even) .home-scene { order: 1; }
+.home-scene { width: 100%; height: auto; overflow: visible; }
+.home-number { display: block; font-size: 76px; line-height: 0.9; }
+.home-steps h3 { font-size: 40px; margin-bottom: 12px; }
+.home-steps p { font-size: 23px; text-wrap: pretty; }
+
+/* Why there is a decoy */
+.home-decoy { width: min(900px, 100% - 48px); margin-inline: auto; }
+.home-decoy h2 { font-size: clamp(40px, 5vw, 60px); text-align: center; margin-bottom: 28px; }
+.home-decoy p { font-size: 23px; max-width: none; text-wrap: pretty; }
+.home-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 36px 0; }
+.home-compare figure { margin: 0; }
+.home-compare figcaption { margin-top: 10px; text-align: center; }
+
+/* What is live */
+.home-live { width: min(900px, 100% - 48px); margin: 130px auto 0; }
+.home-live h2 { font-size: clamp(36px, 4.4vw, 54px); text-align: center; margin-bottom: 20px; }
+.home-mode { display: grid; grid-template-columns: 120px 1fr; gap: 28px; margin-top: 34px; }
+.home-mode h3 { font-size: 30px; }
+.home-mode p { max-width: none; margin: 6px 0 0; font-size: 21px; }
+.home-badge { height: fit-content; padding: 2px 0; text-align: center; border: 3px solid var(--ink); border-radius: var(--rough); }
+.home-badge.live { background: var(--sun); }
+
+/* Findings */
+.home-found { max-width: 900px; }
+.home-finding { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 56px; margin-top: 56px; }
+.home-finding p { margin: 0; font-size: 24px; }
+.home-finding strong { display: block; font-size: 58px; font-weight: 400; line-height: 1; }
+.home-tally { width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.home-marked { stroke: var(--bad); }
+.home-note { margin: 64px auto 0; text-align: center; }
+
+.home-closing { margin-top: 120px; padding: 0 24px; text-align: center; }
+.home-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 30px 0 64px; }
+.home-closing p { margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .home-opening, .home-setup, .home-decoy, .home-found, .home-video { width: calc(100% - 32px); }
+  .home-setup, .home-found, .home-decoy { margin-top: 90px; }
+  .home-live { width: calc(100% - 32px); margin-top: 90px; }
+  .home-mode { grid-template-columns: 1fr; gap: 10px; }
+  .home-badge { width: 110px; }
+  .home-compare { grid-template-columns: 1fr; gap: 28px; }
+  .home-opening { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .home-cast { gap: 0; }
+  .home-cast .peep { width: 17vw; max-width: 100px; }
+  .home-steps li, .home-steps li:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
+  .home-steps li:nth-child(even) .home-scene { order: 0; }
+  .home-number { display: inline; font-size: 40px; margin-right: 12px; }
+  .home-steps h3 { display: inline; font-size: 36px; }
+  .home-steps p { margin-top: 10px; }
+  .home-finding { grid-template-columns: 1fr; gap: 18px; justify-items: start; }
+  .home-tally { max-width: 300px; }
+}

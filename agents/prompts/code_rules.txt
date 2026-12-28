@@ -1,0 +1,6 @@
+- Python 3.11. Only `math`, `decimal` and `datetime` may be imported.
+- Never use `.format()` or `.format_map()`; f-strings are fine.
+- Never use names with two leading underscores, so no `if __name__ == ...`.
+- Never use these as the name of anything: open, exec, eval, compile, getattr, setattr, delattr, globals, locals, vars, input, breakpoint.
+- It must finish within 2 seconds.
+- Return the exact type the specification names: True or False for a yes/no result, a float where it says float.

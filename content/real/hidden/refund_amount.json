@@ -1,0 +1,13 @@
+[
+  {"args": [80.0, 10], "expected": 80.0},
+  {"args": [80.0, 0], "expected": 80.0},
+  {"args": [80.0, 14], "expected": 80.0},
+  {"args": [80.0, 15], "expected": 40.0},
+  {"args": [80.0, 30], "expected": 40.0},
+  {"args": [80.0, 31], "expected": 0.0},
+  {"args": [80.0, -1], "expected": 0.0},
+  {"args": [-5.0, 3], "expected": 0.0},
+  {"args": [0.05, 20], "expected": 0.03},
+  {"args": [19.99, 20], "expected": 10.0},
+  {"args": [0, 5], "expected": 0.0}
+]

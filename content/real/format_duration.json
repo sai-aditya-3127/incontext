@@ -1,0 +1,18 @@
+{
+  "id": "format_duration",
+  "title": "Readable duration",
+  "type": "standard",
+  "function": "format_duration",
+  "signature": "format_duration(seconds)",
+  "spec": [
+    "`seconds` is always a whole number.",
+    "Below 3600 seconds return \"M:SS\", for example 65 gives \"1:05\" and 0 gives \"0:00\".",
+    "From 3600 seconds return \"H:MM:SS\", for example 3600 gives \"1:00:00\".",
+    "The first number is never padded with zeros, the others always have two digits.",
+    "Hours have no upper limit, so 360000 gives \"100:00:00\".",
+    "Below 0 return an empty string."
+  ],
+  "example_args": [
+    65
+  ]
+}

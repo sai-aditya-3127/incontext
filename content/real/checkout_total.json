@@ -1,0 +1,30 @@
+{
+  "id": "checkout_total",
+  "title": "Checkout total with coupon",
+  "type": "critical",
+  "function": "checkout_total",
+  "signature": "checkout_total(items, coupon)",
+  "spec": [
+    "`items` is always a list of [unit_price, quantity] pairs of numbers, with whole quantities. `coupon` is always a string, \"\" when there is none.",
+    "The subtotal is the sum of unit_price * quantity.",
+    "Coupon \"SAVE10\" takes 10% off the subtotal.",
+    "Coupon \"SAVE20\" takes 20% off when the subtotal is 100.00 or more. Below 100.00 it changes nothing.",
+    "Any other coupon text changes nothing. Coupons are case-sensitive.",
+    "Calculate with Decimal(str(value)) and round only the final result to 2 decimals, with halves rounding away from zero. Return a float.",
+    "An empty `items` list returns 0.0.",
+    "If any unit_price is below 0 or any quantity is below 1, return -1.0."
+  ],
+  "example_args": [
+    [
+      [
+        20.0,
+        2
+      ],
+      [
+        5.5,
+        1
+      ]
+    ],
+    "SAVE10"
+  ]
+}

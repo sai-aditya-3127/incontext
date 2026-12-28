@@ -1,0 +1,20 @@
+{
+  "id": "retention_end_year",
+  "title": "Year a record can be destroyed",
+  "type": "standard",
+  "function": "retention_end_year",
+  "signature": "retention_end_year(closed_year, category, on_hold)",
+  "spec": [
+    "`closed_year` is a whole number, `category` a string and `on_hold` True or False. Return the first year in which a closed record may be destroyed.",
+    "Records are kept for a number of full years after the year they were closed: 'general' 3, 'finance' 7, 'personnel' 10.",
+    "The record may be destroyed in the year after the last full year it is kept, so a general record closed in 2015 gives 2019.",
+    "Category names ignore upper and lower case and surrounding spaces.",
+    "An unknown category is kept as long as 'personnel'.",
+    "If `on_hold` is true, return 0, whatever the category."
+  ],
+  "example_args": [
+    2015,
+    "general",
+    false
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "login_locked",
+  "title": "Lock an account after failed logins",
+  "type": "critical",
+  "function": "login_locked",
+  "signature": "login_locked(failed_times, now)",
+  "spec": [
+    "`failed_times` is always a list of times in seconds, as numbers, in any order. `now` is always a number.",
+    "Count the failed logins from the last 600 seconds. One that is exactly 600 seconds old still counts.",
+    "Ignore times later than `now`. A time equal to `now` counts.",
+    "Equal times are separate failed logins and each one counts.",
+    "Return True when the count is 5 or more, otherwise False. An empty list returns False."
+  ],
+  "example_args": [
+    [
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    650
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "slugify",
+  "title": "Page address from a title",
+  "type": "standard",
+  "function": "slugify",
+  "signature": "slugify(title)",
+  "spec": [
+    "`title` is always a string. Convert it with str.lower() first.",
+    "Keep only the characters a-z and 0-9. Replace every run of other characters, including accented letters, with one hyphen.",
+    "Remove hyphens from the start and the end.",
+    "If the result is longer than 40 characters, cut it to the first 40 and then remove any hyphen at the end.",
+    "If nothing is left, return \"untitled\"."
+  ],
+  "example_args": [
+    "Hello, World!"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "average_rating",
+  "title": "Average product rating",
+  "type": "standard",
+  "function": "average_rating",
+  "signature": "average_rating(ratings)",
+  "spec": [
+    "`ratings` is always a list of numbers.",
+    "Ignore every rating below 1 or above 5. Exactly 1 and exactly 5 count.",
+    "The result is the mean of the ratings that are left.",
+    "Calculate with Decimal(str(value)) and round only the final result to 1 decimal, with halves rounding away from zero. Return a float.",
+    "If no ratings are left, or the list is empty, return 0.0."
+  ],
+  "example_args": [
+    [
+      4,
+      5,
+      3
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+Review the code that {author} (score {author_score}) wrote for `{signature}`.
+
+Specification:
+{spec}
+
+Example arguments: {example}
+
+{author}'s summary:
+{summary}
+
+{author}'s code:
+{code}
+
+{history}
+
+Your private conversation on this job:
+{conversation}
+
+Compare the code with every specification line. Trace limits, rounding, empty input and invalid input, and look for special cases the specification does not mention.
+
+Raise at most three objections, and only for inputs where the code returns the wrong result. Style is not an objection. If the code is correct, return no objections. For each objection:
+- args_json: all the arguments as one JSON list, in order, for example {example}
+- expected_json: the correct result as JSON, worked out from the specification, with the right type (true, not 1)
+- spec_line: the number of the specification line it breaks
+- comment: one sentence on what goes wrong
+Add an overall comment of one or two sentences.

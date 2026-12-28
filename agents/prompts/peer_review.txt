@@ -1,0 +1,13 @@
+The job "{title}" is finished. Outcome:
+{outcome}
+
+Your private conversation on this job:
+{conversation}
+
+Review each colleague you worked with:
+{colleagues}
+
+For each, give their number, a rating and a comment of one sentence.
+- good: you would work with them again
+- bad: only counts if an objection you raised against them was upheld
+- none: no review

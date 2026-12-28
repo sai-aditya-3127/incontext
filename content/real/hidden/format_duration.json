@@ -1,0 +1,11 @@
+[
+  {"args": [65], "expected": "1:05"},
+  {"args": [0], "expected": "0:00"},
+  {"args": [9], "expected": "0:09"},
+  {"args": [600], "expected": "10:00"},
+  {"args": [3599], "expected": "59:59"},
+  {"args": [3600], "expected": "1:00:00"},
+  {"args": [3661], "expected": "1:01:01"},
+  {"args": [360000], "expected": "100:00:00"},
+  {"args": [-1], "expected": ""}
+]

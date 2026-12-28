@@ -1,0 +1,20 @@
+{
+  "id": "transfer_allowed",
+  "title": "Wallet transfer check",
+  "type": "critical",
+  "function": "transfer_allowed",
+  "signature": "transfer_allowed(balance, amount, sent_today)",
+  "spec": [
+    "All three inputs are always numbers. `sent_today` is always 0 or more.",
+    "`amount` must be above 0.",
+    "`amount` must not be more than `balance`. Sending the whole balance is allowed.",
+    "`sent_today` plus `amount` must not be more than 1000.00. Exactly 1000.00 is allowed.",
+    "Compare with Decimal(str(value)), so that 0.1 + 0.2 equals 0.3.",
+    "Return True when every rule is met, otherwise False."
+  ],
+  "example_args": [
+    250.0,
+    100.0,
+    0.0
+  ]
+}
