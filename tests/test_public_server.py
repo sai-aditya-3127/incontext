@@ -1,21 +1,20 @@
-"""What strangers and key holders can reach when the site is open to the internet."""
+"""What a visitor can reach through the website's front door."""
 import os
-import subprocess
 import sys
 
 import pytest
 from starlette.testclient import TestClient
 
-from network import sandbox
+import run
+from network import gateway, sandbox
 from network.gateway import FrontDoor
 from scenarios.company import Company
-
-KEY = "a-key-for-this-test-only"
 
 
 @pytest.fixture
 def visitor():
-    return TestClient(FrontDoor(Company(operator_key=KEY).app))
+    company = Company()
+    return TestClient(FrontDoor(company.app, company.operator_key))
 
 
 @pytest.mark.parametrize("path", ["/", "/site/shell.js"])
@@ -30,20 +29,34 @@ def test_anyone_can_load_the_page_itself(visitor, path):
     ("GET", "/site/../agents"), ("GET", "/operator/../agents"), ("GET", "/site/%2e%2e/%2e%2e/.env"),
 ])
 def test_the_agents_routes_are_closed(visitor, method, path):
-    assert visitor.request(method, path, headers={"X-Operator-Key": KEY}).status_code == 404
+    assert visitor.request(method, path).status_code == 404
 
 
-def test_the_operator_routes_need_the_fixed_key(visitor):
-    assert visitor.get("/operator/state").status_code == 401
-    assert visitor.get("/operator/state", headers={"X-Operator-Key": "wrong"}).status_code == 401
-    assert visitor.get("/operator/state", headers={"X-Operator-Key": KEY}).status_code == 200
+def test_a_visitor_needs_no_key(visitor):
+    assert visitor.get("/operator/state").status_code == 200
+    assert visitor.get("/operator/state", headers={"X-Operator-Key": "wrong"}).status_code == 200
 
 
-@pytest.mark.parametrize("key", ["", "short"])
-def test_a_public_server_refuses_to_start_with_a_weak_key(key):
-    done = subprocess.run([sys.executable, "run.py", "serve", "--public", "--replay"], capture_output=True, text=True,
-                          env=os.environ | {"ACCESS_KEY": key}, timeout=60)
-    assert done.returncode != 0 and "ACCESS_KEY" in done.stderr
+def test_an_agent_cannot_use_the_human_controls():
+    inside = Company().http  # how our agents call the network
+    assert inside.get("/operator/state").status_code == 401
+    assert inside.post("/operator/stop", json={"reason": "x"}).status_code == 401
+
+
+def test_another_website_cannot_press_the_buttons(visitor):
+    answer = visitor.post("/operator/stop", headers={"Sec-Fetch-Site": "cross-site"}, json={"reason": "x"})
+    assert answer.status_code == 403
+    assert visitor.get("/operator/state").json()["stopped"] is False
+
+
+def test_a_public_server_never_uses_our_ai_key(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(sys, "argv", ["run.py", "serve", "--public", "--replay"])
+    seen = {}
+    monkeypatch.setattr(gateway, "serve", lambda app, key, port, public: seen.update(
+        live=TestClient(FrontDoor(app, key)).get("/operator/workshop").json()["live"], public=public))
+    run.main()
+    assert seen == {"live": False, "public": True}
 
 
 @pytest.mark.skipif(not hasattr(os, "geteuid") or os.geteuid() != 0, reason="only a root process can give up its rights")

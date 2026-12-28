@@ -1,10 +1,7 @@
-# The public website on render.com, without an AI key. ACCESS_KEY is typed in there and never stored here.
+# The public website on render.com, without an AI key.
 services:
   - type: web
     name: incontext
     runtime: docker
     plan: free
     healthCheckPath: /
-    envVars:
-      - key: ACCESS_KEY
-        sync: false

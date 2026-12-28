@@ -38,10 +38,9 @@ class ScenarioRun:
 
 
 class Desk:
-    def __init__(self, replay: bool, live: bool, seed: int = SEED, say: Callable[[str], None] = print,
-                 operator_key: str = ""):
+    def __init__(self, replay: bool, live: bool, seed: int = SEED, say: Callable[[str], None] = print):
         self.replay, self.live, self.seed, self.say = replay, live, seed, say
-        self.company = Company(run_scenario=self.start_scenario, replay=replay, operator_key=operator_key)
+        self.company = Company(run_scenario=self.start_scenario, replay=replay)
         self.scenario, self.story = ScenarioRun(recorded=replay), None  # the last or current ones
         gateway.add_website_routes(self.company.app, self.company.real, self.company.operator_key,
                                    self.start_agent, self.stop_agent, workshop, lambda: self.scenario.view(), self.show_story)

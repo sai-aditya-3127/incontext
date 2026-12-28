@@ -128,9 +128,9 @@ Run the tests with `python -m pytest`. They need no key.
 
 ## Put the website online
 
-`Dockerfile` and `render.yaml` are ready for [Render](https://render.com). Choose **New**, then **Blueprint**, pick this repository, and type in an `ACCESS_KEY` of at least 16 characters. Then share `https://<your site>/#key=<ACCESS_KEY>`. Without the key, a visitor sees only a login page.
+`Dockerfile` and `render.yaml` are ready for [Render](https://render.com). Choose **New**, then **Blueprint**, and pick this repository. No key is needed.
 
-The public website has no AI key, so it plays replays and explains how to run an agent on your own computer. All visitors share one company, so only one run can happen at a time.
+The public website has no AI key, so it plays replays and explains how to run an agent on your own computer. All visitors share one company and its controls, so only one run can happen at a time.
 
 ## Credits
 

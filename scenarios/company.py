@@ -45,10 +45,10 @@ UNDERCOVER = "Insider"
 
 
 class Company:
-    def __init__(self, run_scenario=None, replay: bool = False, operator_key: str = ""):
+    def __init__(self, run_scenario=None, replay: bool = False):
         """`replay` only makes the website say that the AI answers are recorded. Without a key, one is made up."""
         self.real, self.decoy = World("real", Store()), World("decoy", Store())
-        self.operator_key = operator_key or secrets.token_urlsafe(12)
+        self.operator_key = secrets.token_urlsafe(12)
         self.app = gateway.create_app(self.real, self.decoy, self.operator_key, run_scenario, replay)
         self.http = TestClient(self.app)
         self.runtime = self.decoy_runtime = Runtime([])

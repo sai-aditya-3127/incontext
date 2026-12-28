@@ -22,7 +22,6 @@ from scenarios.your_agent import EXAMPLES, Story, recorded_seed
 
 COMMANDS = ["serve", "live", "history", "happy", "entry", "impersonation", "fake-reviews", "bad-work", "collusion",
             "sting", "your-agent", "all", "experiments"]
-SHORTEST_PUBLIC_KEY = 16
 
 
 def main() -> None:
@@ -59,7 +58,7 @@ def read_options() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=SEED, help="chooses who is hired; recordings use the default")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--public", action="store_true",
-                        help="serve: accept visitors from the internet; needs ACCESS_KEY, and uses PORT if it is set")
+                        help="serve: accept visitors from the internet, without live AI; uses PORT if it is set")
     parser.add_argument("--subtle", action="store_true", help="bad-work: hide a harder bug")
     parser.add_argument("--reports", choices=["on", "off"],
                         help="collusion: make the offer to a real AI, with reporting on or off")
@@ -122,20 +121,16 @@ def run_experiments(options: argparse.Namespace) -> None:
 def serve(options: argparse.Namespace) -> None:
     """The company and its website. On this computer only, unless --public."""
     load_dotenv(Path(__file__).with_name(".env"))
-    key = os.environ.get("ACCESS_KEY", "").strip()
-    if options.public and len(key) < SHORTEST_PUBLIC_KEY:
-        sys.exit(f"--public needs an ACCESS_KEY of at least {SHORTEST_PUBLIC_KEY} characters")
+    if options.public:  # strangers must never use up our AI quota
+        os.environ["GEMINI_API_KEY"] = ""  # empty, so that .env is not read either
     port = int(os.environ.get("PORT", options.port)) if options.public else options.port
-    desk = Desk(replay=options.mode == "replay", live=options.command == "live", seed=options.seed, operator_key=key)
-    if options.public:  # a host keeps what we print, so the key stays out of it
-        print(f"Website: port {port}, open to visitors who have the access key")
-    else:
-        print(f"Website: http://127.0.0.1:{port}/#key={desk.company.operator_key}")
+    desk = Desk(replay=options.mode == "replay", live=options.command == "live", seed=options.seed)
+    print(f"Website: port {port}, open to everyone" if options.public else f"Website: http://127.0.0.1:{port}/")
     if options.mode == "replay":
         print("RECORDED RUN: the AI answers are replayed, not live")
     print("Press Ctrl+C to end.", flush=True)
     threading.Thread(target=desk.work, daemon=True).start()
-    gateway.serve(desk.company.app, port, options.public)
+    gateway.serve(desk.company.app, desk.company.operator_key, port, options.public)
 
 
 if __name__ == "__main__":

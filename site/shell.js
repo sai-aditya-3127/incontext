@@ -1,5 +1,5 @@
-// The frame around the pages: the key, the top bar, moving between pages and polling.
-import { ApiError, call, live, on, refresh, setKey, tell, toast } from "./core.js";
+// The frame around the pages: the top bar, moving between pages and polling.
+import { ApiError, call, live, on, refresh, tell, toast } from "./core.js";
 import * as start from "./pages/start.js";
 import * as home from "./pages/home.js";
 import * as lab from "./pages/lab.js";
@@ -12,38 +12,12 @@ const TITLES = { start: "Start", home: "Home", lab: "Run your agent", sims: "Sim
 const POLL_MS = 1000;
 const byId = (id) => document.getElementById(id);
 let current = "";
-let started = false;
-
-// ---------- Key ----------
 
 function open() {
-  const fromUrl = new URLSearchParams(location.hash.slice(1)).get("key");
-  if (fromUrl) history.replaceState(null, "", location.pathname + "#start");
-  const key = fromUrl || sessionStorage.getItem("operatorKey");
-  if (key) logIn(key); else askForKey("");
-}
-
-function logIn(key) {
-  if (!/^[\x21-\x7e]+$/.test(key)) return askForKey("That key was refused.");
-  setKey(key);
-  sessionStorage.setItem("operatorKey", key);
-  byId("login").hidden = true;
-  if (!started) {
-    started = true;
-    for (const [name, page] of Object.entries(PAGES)) page.mount(byId("page-" + name));
-    addEventListener("hashchange", route);
-  }
+  for (const [name, page] of Object.entries(PAGES)) page.mount(byId("page-" + name));
+  addEventListener("hashchange", route);
   route();
   poll();
-}
-
-function askForKey(message) {
-  sessionStorage.removeItem("operatorKey");
-  for (const name of Object.keys(PAGES)) byId("page-" + name).hidden = true;
-  current = "";
-  byId("bar").hidden = byId("banner").hidden = true;
-  byId("login").hidden = false;
-  byId("login-error").textContent = message;
 }
 
 // ---------- Pages: #lab, or #sims/bad-work with an argument ----------
@@ -76,7 +50,6 @@ async function poll() {
     live.offline = false;
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
-    if (error.status === 401 || error.status === 403) return askForKey("That key was refused.");
     live.offline = true;
   }
   drawBar();
@@ -114,9 +87,5 @@ on("view", () => {
   for (const button of byId("view").children) button.setAttribute("aria-pressed", String(button.dataset.view === live.view));
 });
 
-byId("login").addEventListener("submit", (event) => {
-  event.preventDefault();
-  logIn(byId("login-key").value.trim());
-});
 
 open();

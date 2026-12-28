@@ -127,27 +127,33 @@ def create_app(
     return app
 
 
-def serve(app: FastAPI, port: int = 8000, public: bool = False) -> None:
-    """Listen on this computer only, or, if `public`, to everyone but through the front door."""
+def serve(app: FastAPI, operator_key: str, port: int = 8000, public: bool = False) -> None:
+    """Listen on this computer only, or, if `public`, to everyone."""
     app.state.hosted = public
-    if public:
-        uvicorn.run(FrontDoor(app), host="0.0.0.0", port=port, log_level="warning")
-    else:
-        uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+    host = "0.0.0.0" if public else "127.0.0.1"
+    uvicorn.run(FrontDoor(app, operator_key), host=host, port=port, log_level="warning")
 
 
 class FrontDoor:
-    """What the internet may reach: the website's files, and the operator routes, which ask for the key.
+    """What a browser may reach: the website's files and the human's controls. There is no login.
 
-    Our agents call the app directly, inside this process. The routes made for them are closed to
-    strangers, who could otherwise join the network and use up our AI quota.
+    The operator routes ask for a key. The front door adds it for people, who come in here. Our agents
+    call the app directly, inside this process, so they never get it and cannot press the human's
+    buttons. The routes made for agents are closed here: a stranger could otherwise join the network.
     """
-    def __init__(self, app: FastAPI):
+    def __init__(self, app: FastAPI, operator_key: str):
         self.app = app
+        self.key_header = (b"x-operator-key", operator_key.encode())
 
     async def __call__(self, scope, receive, send) -> None:
         path = scope.get("path", "")
-        if scope["type"] == "lifespan" or path == "/" or path.startswith(("/site/", "/operator/")):
+        if scope["type"] == "http" and path.startswith("/operator/"):
+            headers = [(name, value) for name, value in scope["headers"] if name != b"x-operator-key"]
+            if dict(headers).get(b"sec-fetch-site", b"none") not in (b"none", b"same-origin"):
+                await JSONResponse({"error": "only our own website may use this"}, status_code=403)(scope, receive, send)
+                return
+            await self.app(scope | {"headers": [*headers, self.key_header]}, receive, send)
+        elif scope["type"] == "lifespan" or path == "/" or path.startswith("/site/"):
             await self.app(scope, receive, send)
         elif scope["type"] == "http":
             await JSONResponse({"error": "not found"}, status_code=404)(scope, receive, send)

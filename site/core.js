@@ -69,12 +69,6 @@ export function tell(topic) {
 
 // ---------- Server ----------
 
-let key = "";
-
-export function setKey(newKey) {
-  key = newKey;
-}
-
 export class ApiError extends Error {
   constructor(message, status) {
     super(message);
@@ -84,7 +78,7 @@ export class ApiError extends Error {
 
 /** GET /operator<path>, or POST it when there is a body. Throws ApiError with a readable message. */
 export async function call(path, body) {
-  const options = { headers: { "X-Operator-Key": key }, signal: AbortSignal.timeout(15000) };
+  const options = { headers: {}, signal: AbortSignal.timeout(15000) };
   if (body) {
     options.method = "POST";
     options.headers["Content-Type"] = "application/json";

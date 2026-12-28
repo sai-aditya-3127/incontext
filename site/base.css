@@ -73,9 +73,6 @@ input, select { font: inherit; color: inherit; background: var(--paper); border:
 .event.caught { border-left-color: var(--bad); }
 .event.score { border-left-color: var(--score); }
 
-#login { max-width: 420px; margin: 12vh auto; padding: 0 24px; display: grid; gap: 12px; justify-items: start; }
-#login h1 { font-size: 48px; }
-#login-error { color: var(--bad); }
 #toast { position: fixed; z-index: 90; bottom: 24px; left: 50%; transform: translateX(-50%); margin: 0; padding: 10px 24px; background: var(--ink); color: #fff; border-radius: var(--rough); }
 
 @media (max-width: 720px) { .page { padding: 28px 16px 80px; } #bar { padding: 8px 16px; position: static; } }

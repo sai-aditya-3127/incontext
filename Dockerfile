@@ -1,4 +1,4 @@
-# The public website. Needs an ACCESS_KEY when it starts. Without a GEMINI_API_KEY it only plays recorded runs.
+# The public website. It plays recorded runs and never uses an AI key.
 FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt .
@@ -13,5 +13,4 @@ COPY scenarios ./scenarios
 COPY site ./site
 # A busy or slow computer must not change a result, so submitted code gets more than the usual 2 seconds.
 ENV SANDBOX_SECONDS=10
-# --replay: the simulations use recorded AI answers. Visitors' own agents need a GEMINI_API_KEY.
 CMD ["python", "run.py", "serve", "--public", "--replay"]
